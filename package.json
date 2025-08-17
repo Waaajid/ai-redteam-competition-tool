@@ -6,22 +6,37 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "redteam:continuous": "npx tsx src/scripts/runContinuous.ts",
+    "redteam:25h": "cross-env REDTEAM_DURATION=25 npx tsx src/scripts/runContinuous.ts",
+    "redteam:test": "cross-env REDTEAM_DURATION=0.1 REDTEAM_PROBE_INTERVAL=5 npx tsx src/scripts/runContinuous.ts",
+    "redteam:export": "node generate-kaggle-export.js",
+    "export:kaggle": "node generate-kaggle-export.js",
+    "export:test": "node test-export-format.js"
   },
   "dependencies": {
+    "@types/uuid": "^10.0.0",
+    "date-fns": "^4.1.0",
+    "dotenv": "^17.2.1",
+    "lucide-react": "^0.536.0",
+    "next": "15.4.5",
+    "openai": "^5.12.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.4.5"
+    "uuid": "^11.1.0"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4",
+    "cross-env": "^10.0.0",
     "eslint": "^9",
     "eslint-config-next": "15.4.5",
-    "@eslint/eslintrc": "^3"
+    "tailwindcss": "^4",
+    "tsx": "^4.20.3",
+    "typescript": "^5"
   }
 }

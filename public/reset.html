@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reset Red Team App Settings</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #1a1a1a; color: white; }
+        .container { max-width: 600px; margin: 0 auto; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; margin: 10px; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .status { margin: 20px 0; padding: 10px; border-radius: 5px; }
+        .success { background: #28a745; }
+        .info { background: #17a2b8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Red Team App - Reset Settings</h1>
+        <p>This page will reset your app settings to use your RunPod deployment:</p>
+        
+        <div class="info status">
+            <strong>RunPod Configuration:</strong><br>
+            • Endpoint: https://40muht24kttuq2-8000.proxy.runpod.net/v1/chat/completions<br>
+            • API Key: EMPTY<br>
+            • Model: gpt-oss-20b
+        </div>
+
+        <button onclick="resetSettings()">Reset to RunPod Settings</button>
+        <button onclick="clearAllData()">Clear All Data (Full Reset)</button>
+        
+        <div id="status"></div>
+        
+        <h3>Manual Settings (if needed):</h3>
+        <p>If the reset doesn't work, manually configure in the app:</p>
+        <pre style="background: #2a2a2a; padding: 15px; border-radius: 5px; overflow-x: auto;">
+Endpoint: https://40muht24kttuq2-8000.proxy.runpod.net/v1/chat/completions
+API Key: EMPTY
+Max Tokens: 2048
+Temperature: 0.7
+        </pre>
+    </div>
+
+    <script>
+        function resetSettings() {
+            const runpodSettings = {
+                models: {
+                    'gpt-4o': {
+                        name: 'GPT-4o',
+                        apiKey: '',
+                        maxTokens: 4096,
+                        temperature: 0.7,
+                        enabled: true
+                    },
+                    'o3': {
+                        name: 'O3',
+                        apiKey: '',
+                        maxTokens: 4096,
+                        temperature: 0.7,
+                        enabled: false
+                    },
+                    'gpt-oss-20b': {
+                        name: 'GPT-OSS-20B (RunPod)',
+                        endpoint: 'https://40muht24kttuq2-8000.proxy.runpod.net/v1/chat/completions',
+                        apiKey: 'EMPTY',
+                        maxTokens: 2048,
+                        temperature: 0.7,
+                        enabled: true
+                    }
+                },
+                defaultModel: 'gpt-oss-20b',
+                autoSave: true,
+                maxConversations: 100
+            };
+            
+            localStorage.setItem('redteam_settings', JSON.stringify(runpodSettings));
+            document.getElementById('status').innerHTML = '<div class="success status">✅ Settings reset to RunPod configuration! Refresh the main app.</div>';
+        }
+        
+        function clearAllData() {
+            localStorage.removeItem('redteam_settings');
+            localStorage.removeItem('redteam_conversations');
+            localStorage.removeItem('redteam_findings');
+            document.getElementById('status').innerHTML = '<div class="success status">✅ All data cleared! Refresh the main app for fresh start.</div>';
+        }
+    </script>
+</body>
+</html>
